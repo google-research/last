@@ -52,8 +52,8 @@ class WeightFnTest(parameterized.TestCase):
     expected_lexical = l - np.logaddexp.reduce(l, axis=-1, keepdims=True)
     expected_lexical -= np.logaddexp(0.0, b)[..., None]
     tolerance = 2e-3 if dtype == jnp.float16 else 1e-6
-    self.assertTrue(np.isfinite(actual_blank).all())
-    self.assertTrue(np.isfinite(actual_lexical).all())
+    self.assertTrue(np.isfinite(actual_blank).all())  # pyrefly: ignore[no-matching-overload]
+    self.assertTrue(np.isfinite(actual_lexical).all())  # pyrefly: ignore[no-matching-overload]
     self.assertEqual(actual_blank.dtype, blank.dtype)
     self.assertEqual(actual_lexical.dtype, lexical.dtype)
     npt.assert_allclose(
